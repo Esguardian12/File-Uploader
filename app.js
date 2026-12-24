@@ -4,7 +4,7 @@ import "dotenv/config";
 import express from "express";
 import session from "express-session";
 import { PrismaSessionStore } from "@quixo3/prisma-session-store";
-import { Prisma } from "./lib/prisma.js";
+import { prisma } from "./lib/prisma.js";
 import passport from "./config/passport.js";
 import authRouter from "./routes/authRouter.js";
 import folderRouter from "./routes/folderRouter.js";

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= file.name %> - File Details</title>
+</head>
+<body>
+  <p>
+    <a href="<%= file.folderId ? `/folders/${file.folderId}` : '/' %>">← Back</a>
+  </p>
+
+  <h1>File Details</h1>
+  <ul>
+    <li><strong>Name:</strong> <%= file.name %></li>
+    <li><strong>Size:</strong> <%= (file.size / 1024).toFixed(2) %> KB (<%= file.size %> bytes)</li>
+    <li><strong>Type:</strong> <%= file.mimeType || 'Unknown' %></li>
+    <li><strong>Uploaded At:</strong> <%= new Date(file.uploadedAt).toLocaleString() %></li>
+    <li><strong>Folder:</strong> <%= file.folder ? file.folder.name : 'Root' %></li>
+  </ul>
+
+  <a href="/files/<%= file.id %>/download">
+    <button type="button">Download File</button>
+  </a>
+
+  <form action="/files/<%= file.id %>/delete" method="POST" style="margin-top: 1rem;">
+    <button type="submit">Delete File</button>
+  </form>
+</body>
+</html>

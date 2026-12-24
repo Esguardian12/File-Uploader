@@ -1,13 +1,13 @@
 import { Router } from "express";
 import {
-    signUpGet,
-    signUpPost,
-    logInGet,
-    logInPost,
-    logOutGet,
+  signUpGet,
+  signUpPost,
+  logInGet,
+  logInPost,
+  logOutGet,
 } from "../controllers/authController.js";
 
-const router = Router();
+const authRouter = Router();
 
 authRouter.get("/sign-up", signUpGet);
 authRouter.post("/sign-up", signUpPost);

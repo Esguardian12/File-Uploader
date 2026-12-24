@@ -19,8 +19,8 @@ passport.use(
   })
 );
 
-passport.serialization((user, done) => {
-    done(null, user.id);
+passport.serializeUser((user, done) => {
+  done(null, user.id);
 });
 
 passport.deserializeUser(async (id, done) => {
