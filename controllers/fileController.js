@@ -20,6 +20,16 @@ export async function fileUploadPost(req, res, next) {
             }
         }
 
+        // Upload local temp file to Cloudinary
+        const uploadResult = await cloudinary.uploader.upload(req.file.path, {
+            folder: `file-uploader/${req.user.id}`,
+            resource_type: "auto",
+        });
+
+        // Remove temporary file from local uploads/ directory
+        await fs.unlink(req.file.path).catch(() => {});
+
+        // Save cloud URL in PostgreSQL
         await prisma.file.create({
             data: {
                 name: req.file.originalname,
