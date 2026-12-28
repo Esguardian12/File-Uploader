@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shared Folder: <%= folder.name %></title>
+</head>
+<body>
+  <h1>Shared Folder: <%= folder.name %></h1>
+  <p><small>Link expires on: <%= new Date(expiresAt).toLocaleString() %></small></p>
+
+  <h2>Files</h2>
+  <% if (folder.files.length === 0) { %>
+    <p>No files in this folder.</p>
+  <% } else { %>
+    <ul>
+      <% folder.files.forEach((file) => { %>
+        <li>
+          <strong><%= file.name %></strong>
+          (<%= (file.size / 1024).toFixed(1) %> KB) —
+          Uploaded: <%= new Date(file.uploadedAt).toLocaleString() %> —
+          <a href="/share/<%= token %>/files/<%= file.id %>/download">Download</a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</body>
+</html>

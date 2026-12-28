@@ -9,6 +9,7 @@ import passport from "./config/passport.js";
 import authRouter from "./routes/authRouter.js";
 import folderRouter from "./routes/folderRouter.js";
 import fileRouter from "./routes/fileRouter.js";
+import shareRouter from "./routes/shareRouter.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -42,6 +43,7 @@ app.use((req, res, next) => {
 app.use("/", authRouter);
 app.use("/", folderRouter);
 app.use("/", fileRouter);
+app.use("/", shareRouter);
 
 app.use((err, req, res, next) => {
     console.error(err);

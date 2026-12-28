@@ -40,6 +40,24 @@
     <% } %>
   </section>
 
+  <section>
+    <h3>Share Folder</h3>
+    <form action="/folders/<%= folder.id %>/share" method="POST">
+      <label for="duration">Duration (e.g., 1d, 7d, 10d, 12h):</label>
+      <input type="text" id="duration" name="duration" placeholder="1d" required />
+      <button type="submit">Generate Share Link</button>
+    </form>
+
+    <% if (locals.shareUrl) { %>
+      <p>
+        <strong>Shareable Link:</strong>
+        <a href="<%= shareUrl %>" target="_blank"><%= shareUrl %></a>
+        <br />
+        <small>Expires at: <%= new Date(expiresAt).toLocaleString() %></small>
+      </p>
+    <% } %>
+  </section>
+
   <form action="/folders/<%= folder.id %>/delete" method="POST" style="margin-top: 2rem;">
     <button type="submit">Delete Entire Folder</button>
   </form>
