@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import cloudinary from "../config/cloudinary.js";
 import { prisma } from "../lib/prisma.js";
 
 export async function fileUploadPost(req, res, next) {

@@ -8,7 +8,7 @@ export async function dashboardGet(req, res, next) {
     try {
         const folders = await prisma.folder.findMany({
             where: { userId: req.user.id },
-            orderBy: { createAt: "desc" },
+            orderBy: { createdAt: "desc" },
         });
         const rootFiles = await prisma.file.findMany({
             where: { userId: req.user.id, folderId: null },
