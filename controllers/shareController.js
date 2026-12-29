@@ -29,7 +29,7 @@ export async function shareFolderPost(req, res, next) {
     try {
         const folder = await prisma.folder.findFirst({
             where: { id: folderId, userId: req.user.id },
-            include: { files: { orderBy: { uploadAt: "desc" } } },
+            include: { files: { orderBy: { uploadedAt: "desc" } } },
         });
         if (!folder) return res.status(404).send("Folder not found.");
 
@@ -63,7 +63,7 @@ export async function sharedFolderGet(req,res, next) {
             },
         });
 
-        if (!sharedLink) {
+        if (!shareLink) {
             return res.status(404).send("Share link not found.");
         }
 
